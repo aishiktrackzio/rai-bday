@@ -80,7 +80,8 @@ const allPages = [pageVideo, pageHome, pageDetail, pageSurprise];
 
 const introVideo = document.getElementById('intro-video');
 const videoTapOverlay = document.getElementById('video-tap-overlay');
-const skipVideoBtn = document.getElementById('skip-video-btn');
+const videoActionBtn = document.getElementById('video-action-btn');
+let videoStarted = false;
 
 const buttons = document.querySelectorAll('.option-btn');
 const homeProgress = document.getElementById('home-progress');
@@ -205,6 +206,19 @@ function openSurprise() {
   launchConfetti(110);
 }
 
+function startIntroVideo() {
+  videoStarted = true;
+  videoTapOverlay.hidden = true;
+  videoActionBtn.textContent = 'পরের ধাপে যাও →';
+  introVideo.muted = false;
+  introVideo.volume = 1.0;
+  introVideo.play().catch(() => {
+    videoStarted = false;
+    videoTapOverlay.hidden = false;
+    videoActionBtn.textContent = 'হ্যাঁ, ভলিউম ফুল — ভিডিও চালাও 🎬';
+  });
+}
+
 function finishIntroVideo() {
   if (!introVideo.paused) {
     introVideo.pause();
@@ -213,17 +227,17 @@ function finishIntroVideo() {
   launchConfetti(55);
 }
 
-videoTapOverlay.addEventListener('click', () => {
-  videoTapOverlay.hidden = true;
-  introVideo.muted = false;
-  introVideo.volume = 1.0;
-  introVideo.play().catch(() => {
-    videoTapOverlay.hidden = false;
-  });
+videoTapOverlay.addEventListener('click', startIntroVideo);
+
+videoActionBtn.addEventListener('click', () => {
+  if (!videoStarted) {
+    startIntroVideo();
+  } else {
+    finishIntroVideo();
+  }
 });
 
 introVideo.addEventListener('ended', finishIntroVideo);
-skipVideoBtn.addEventListener('click', finishIntroVideo);
 
 buttons.forEach((btn) => {
   btn.addEventListener('click', () => {
