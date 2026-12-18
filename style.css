@@ -50,6 +50,7 @@ body {
   position: relative;
   width: 100%;
   max-width: 430px;
+  height: 100vh;
   height: 100dvh;
   background: linear-gradient(175deg, var(--bg-ivory) 0%, #f9f3eb 55%, var(--bg-warm) 100%);
   overflow: hidden;
