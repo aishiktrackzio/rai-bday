@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>শুভ জন্মদিন, রাই ✨</title>
+
+  <!-- Elegant Bengali Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="phone-shell">
+    <div class="ambient-aura aura-top" aria-hidden="true"></div>
+    <div class="ambient-aura aura-bottom" aria-hidden="true"></div>
+
+    <!-- PAGE 1: HOME MENU -->
+    <section class="page page-home is-active" id="page-home" aria-label="মূল মেনু">
+      <header class="hero">
+        <p class="eyebrow">বিশেষ একটি দিন</p>
+        <h1 class="title">শুভ জন্মদিন,<br /><span id="recipient-name">রাই</span></h1>
+        <div class="divider" aria-hidden="true">
+          <span></span>
+          <em>✦</em>
+          <span></span>
+        </div>
+        <p class="subtitle">
+          আরেকটা বছর অভিজ্ঞতা বাড়ল, সাথে একটুখানি বয়সও বটে।<br />
+          <span class="subtitle-note">চিন্তা নেই, জৌলুস এখনো অটুট!</span>
+        </p>
+      </header>
+
+      <div class="options-section">
+        <div class="section-header">
+          <span class="section-label">একটি করে খুলে দেখো</span>
+          <span class="progress-pill" id="home-progress">০ / ৪ দেখা হয়েছে</span>
+        </div>
+
+        <div class="options-grid">
+          <button class="option-btn" data-option="cake" type="button" style="--delay: 0.05s">
+            <span class="opt-icon" aria-hidden="true">🍰</span>
+            <span class="opt-text">
+              <span class="opt-title">ভার্চুয়াল কেক</span>
+              <span class="opt-hint">ক্যালোরি-মুক্ত মিষ্টি মুখ</span>
+            </span>
+            <span class="opt-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button class="option-btn" data-option="treat" type="button" style="--delay: 0.12s">
+            <span class="opt-icon" aria-hidden="true">🥂</span>
+            <span class="opt-text">
+              <span class="opt-title">ট্রিটের হিসাব</span>
+              <span class="opt-hint">অত্যন্ত জরুরি ও গোপনীয়</span>
+            </span>
+            <span class="opt-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button class="option-btn" data-option="age" type="button" style="--delay: 0.19s">
+            <span class="opt-icon" aria-hidden="true">🕰️</span>
+            <span class="opt-text">
+              <span class="opt-title">বয়সের রহস্য</span>
+              <span class="opt-hint">সতর্কতা: গোপন তথ্য</span>
+            </span>
+            <span class="opt-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button class="option-btn" data-option="gift" type="button" style="--delay: 0.26s">
+            <span class="opt-icon" aria-hidden="true">🎁</span>
+            <span class="opt-text">
+              <span class="opt-title">ছোট্ট উপহার</span>
+              <span class="opt-hint">হৃদয় থেকে পাঠানো</span>
+            </span>
+            <span class="opt-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bonus-banner" id="bonus-banner" hidden>
+        ✦ সবগুলো সারপ্রাইজ দেখা শেষ! তোমার পুরো বছরটা এমনই সুন্দর ও হাসিময় হোক।
+      </div>
+
+      <footer class="footer">
+        <button class="celebrate-btn" id="celebrate-btn" type="button">
+          আরেকটু উদযাপন হোক ✨
+        </button>
+        <p class="footer-note">রাইয়ের জন্য আন্তরিক শুভেচ্ছা ও ভালোবাসা</p>
+      </footer>
+    </section>
+
+    <!-- PAGE 2: DETAIL / MEME VIEW -->
+    <section class="page page-detail" id="page-detail" aria-label="বিস্তারিত বার্তা" aria-hidden="true">
+      <nav class="detail-nav">
+        <button class="back-btn" id="back-btn" type="button">
+          <span aria-hidden="true">←</span> ফিরে যাও
+        </button>
+        <span class="progress-pill" id="detail-progress">১ / ৪</span>
+      </nav>
+
+      <article class="detail-content" id="detail-content">
+        <figure class="meme-frame">
+          <img id="detail-img" src="" alt="" />
+          <figcaption class="meme-caption" id="detail-caption"></figcaption>
+        </figure>
+
+        <div class="detail-card">
+          <div class="reveal-kicker" id="detail-kicker"></div>
+          <h2 class="reveal-title" id="detail-title"></h2>
+          <p class="reveal-body" id="detail-body"></p>
+          <p class="reveal-note" id="detail-note"></p>
+        </div>
+      </article>
+
+      <div class="detail-actions">
+        <button class="secondary-btn" id="detail-confetti-btn" type="button" aria-label="কনফেটি ওড়াও">
+          ✨ উদযাপন
+        </button>
+        <button class="primary-btn" id="next-btn" type="button">
+          পরের সারপ্রাইজ →
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
