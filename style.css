@@ -112,6 +112,16 @@ body {
   display: none;
 }
 
+.page-video {
+  transform: scale(0.97);
+}
+
+.page-video.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
 .page-home {
   transform: translateX(-28px) scale(0.96);
 }
@@ -351,6 +361,99 @@ body {
 .footer-note {
   font-size: 0.78rem;
   color: var(--ink-muted);
+}
+
+/* PAGE 0: INTRO VIDEO */
+.video-header {
+  text-align: center;
+  padding-top: 6px;
+}
+
+.video-title {
+  font-family: 'Galada', cursive;
+  font-size: 2.1rem;
+  font-weight: 400;
+  color: var(--rose);
+}
+
+.video-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #140e17;
+  border: 1.5px solid rgba(196, 154, 92, 0.45);
+  border-radius: 22px;
+  padding: 8px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.video-frame video {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 16px;
+  display: block;
+}
+
+.video-tap-overlay {
+  position: absolute;
+  inset: 8px;
+  border-radius: 16px;
+  border: none;
+  background: rgba(23, 18, 25, 0.72);
+  backdrop-filter: blur(6px);
+  color: var(--bg-ivory);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  padding: 20px;
+}
+
+.video-tap-overlay[hidden] {
+  display: none;
+}
+
+.tap-pulse {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--rose) 0%, var(--gold) 100%);
+  display: grid;
+  place-items: center;
+  font-size: 1.9rem;
+  box-shadow: 0 0 0 12px rgba(196, 154, 92, 0.22);
+  animation: pulseGlow 1.8s ease-in-out infinite;
+}
+
+.tap-label {
+  font-family: 'Atma', cursive;
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--bg-ivory);
+  text-align: center;
+}
+
+.tap-sub {
+  font-size: 0.9rem;
+  color: var(--gold);
+  font-weight: 600;
+  text-align: center;
+}
+
+.video-footer {
+  padding-top: 2px;
+}
+
+.video-skip-btn {
+  width: 100%;
 }
 
 /* PAGE 2: DETAIL VIEW */

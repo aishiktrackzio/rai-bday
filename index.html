@@ -22,8 +22,37 @@
     <div class="ambient-aura aura-top" aria-hidden="true"></div>
     <div class="ambient-aura aura-bottom" aria-hidden="true"></div>
 
+    <!-- PAGE 0: INTRO VIDEO -->
+    <section class="page page-video is-active" id="page-video" aria-label="শুরুর ভিডিও">
+      <div class="video-header">
+        <p class="eyebrow">✦ রাইয়ের জন্য প্রথম চমক ✦</p>
+        <h2 class="video-title">আগে এটা দেখো! 🎬</h2>
+      </div>
+
+      <div class="video-frame">
+        <video
+          id="intro-video"
+          src="video/intro.mp4"
+          playsinline
+          preload="auto"
+        ></video>
+
+        <button class="video-tap-overlay" id="video-tap-overlay" type="button">
+          <span class="tap-pulse" aria-hidden="true">🔊</span>
+          <span class="tap-label">আগে ফোনের ভলিউম ফুল করে নাও!</span>
+          <span class="tap-sub">শোনা গেলে ট্যাপ করে ভিডিও চালাও 🎬</span>
+        </button>
+      </div>
+
+      <div class="video-footer">
+        <button class="primary-btn video-skip-btn" id="skip-video-btn" type="button">
+          পরের ধাপে যাও →
+        </button>
+      </div>
+    </section>
+
     <!-- PAGE 1: HOME MENU -->
-    <section class="page page-home is-active" id="page-home" aria-label="মূল মেনু">
+    <section class="page page-home" id="page-home" aria-label="মূল মেনু" aria-hidden="true">
       <header class="hero">
         <p class="eyebrow">✦ আমার ভালোবাসার দিন ✦</p>
         <h1 class="title">শুভ জন্মদিন, <span id="recipient-name">রাই</span>!</h1>

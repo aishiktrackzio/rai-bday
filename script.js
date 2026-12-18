@@ -72,10 +72,15 @@ const preloadedImages = [];
   preloadedImages.push(img);
 });
 
+const pageVideo = document.getElementById('page-video');
 const pageHome = document.getElementById('page-home');
 const pageDetail = document.getElementById('page-detail');
 const pageSurprise = document.getElementById('page-surprise');
-const allPages = [pageHome, pageDetail, pageSurprise];
+const allPages = [pageVideo, pageHome, pageDetail, pageSurprise];
+
+const introVideo = document.getElementById('intro-video');
+const videoTapOverlay = document.getElementById('video-tap-overlay');
+const skipVideoBtn = document.getElementById('skip-video-btn');
 
 const buttons = document.querySelectorAll('.option-btn');
 const homeProgress = document.getElementById('home-progress');
@@ -200,6 +205,26 @@ function openSurprise() {
   launchConfetti(110);
 }
 
+function finishIntroVideo() {
+  if (!introVideo.paused) {
+    introVideo.pause();
+  }
+  showPage(pageHome);
+  launchConfetti(55);
+}
+
+videoTapOverlay.addEventListener('click', () => {
+  videoTapOverlay.hidden = true;
+  introVideo.muted = false;
+  introVideo.volume = 1.0;
+  introVideo.play().catch(() => {
+    videoTapOverlay.hidden = false;
+  });
+});
+
+introVideo.addEventListener('ended', finishIntroVideo);
+skipVideoBtn.addEventListener('click', finishIntroVideo);
+
 buttons.forEach((btn) => {
   btn.addEventListener('click', () => {
     const key = btn.dataset.option;
@@ -300,7 +325,3 @@ function animateConfetti() {
 celebrateBtn.addEventListener('click', () => launchConfetti(75));
 detailConfettiBtn.addEventListener('click', () => launchConfetti(65));
 surpriseConfettiBtn.addEventListener('click', () => launchConfetti(120));
-
-window.addEventListener('load', () => {
-  launchConfetti(45);
-});
