@@ -81,6 +81,7 @@ const allPages = [pageVideo, pageHome, pageDetail, pageSurprise];
 const introVideo = document.getElementById('intro-video');
 const videoTapOverlay = document.getElementById('video-tap-overlay');
 const videoActionBtn = document.getElementById('video-action-btn');
+const musicBtn = document.getElementById('music-btn');
 let videoStarted = false;
 
 const buttons = document.querySelectorAll('.option-btn');
@@ -127,6 +128,17 @@ function showPage(targetPage) {
     page.classList.toggle('is-active', active);
     page.setAttribute('aria-hidden', active ? 'false' : 'true');
   });
+
+  if (targetPage === pageVideo) {
+    musicBtn.hidden = true;
+    stopMusic();
+  } else {
+    musicBtn.hidden = false;
+    setMusicMood(targetPage === pageSurprise ? 'surprise' : 'birthday');
+    if (musicEnabled) {
+      startMusic();
+    }
+  }
 }
 
 function updateProgressUI() {
@@ -335,6 +347,104 @@ function animateConfetti() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
 }
+
+// Gentle Web Audio Music Box for Individual Pages
+let audioCtx = null;
+let musicEnabled = true;
+let musicTimer = null;
+let noteIndex = 0;
+let musicMood = 'birthday';
+
+// Note frequencies (Hz)
+const N = {
+  C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00,
+  A4: 440.00, Bb4: 466.16, B4: 493.88, C5: 523.25, D5: 587.33,
+  E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00,
+};
+
+// Warm music-box Happy Birthday melody [freq, durationMs]
+const BIRTHDAY_MELODY = [
+  [N.C4, 340], [N.C4, 240], [N.D4, 520], [N.C4, 520], [N.F4, 520], [N.E4, 900],
+  [N.C4, 340], [N.C4, 240], [N.D4, 520], [N.C4, 520], [N.G4, 520], [N.F4, 900],
+  [N.C4, 340], [N.C4, 240], [N.C5, 520], [N.A4, 520], [N.F4, 520], [N.E4, 520], [N.D4, 850],
+  [N.Bb4, 340], [N.Bb4, 240], [N.A4, 520], [N.F4, 520], [N.G4, 520], [N.F4, 1100],
+];
+
+// Dreamy romantic arpeggio for the final surprise page
+const SURPRISE_MELODY = [
+  [N.F4, 380], [N.A4, 380], [N.C5, 380], [N.F5, 650],
+  [N.E5, 380], [N.C5, 380], [N.A4, 650],
+  [N.D4, 380], [N.F4, 380], [N.A4, 380], [N.D5, 650],
+  [N.C5, 380], [N.G4, 380], [N.C5, 850],
+];
+
+function ensureAudioContext() {
+  if (!audioCtx) {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (AudioCtx) audioCtx = new AudioCtx();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume().catch(() => {});
+  }
+}
+
+function playSoftNote(freq, durationMs, gainPeak = 0.08) {
+  if (!audioCtx || !musicEnabled) return;
+  const now = audioCtx.currentTime;
+  const dur = durationMs / 1000;
+
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(freq, now);
+
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + dur * 1.15);
+
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + dur * 1.2);
+}
+
+function scheduleNextNote() {
+  if (!musicEnabled) return;
+  const seq = musicMood === 'surprise' ? SURPRISE_MELODY : BIRTHDAY_MELODY;
+  const [freq, dur] = seq[noteIndex % seq.length];
+  playSoftNote(freq, dur);
+  noteIndex = (noteIndex + 1) % seq.length;
+  musicTimer = setTimeout(scheduleNextNote, dur);
+}
+
+function startMusic() {
+  ensureAudioContext();
+  if (musicTimer || !musicEnabled) return;
+  scheduleNextNote();
+}
+
+function stopMusic() {
+  clearTimeout(musicTimer);
+  musicTimer = null;
+}
+
+function setMusicMood(mood) {
+  if (musicMood !== mood) {
+    musicMood = mood;
+    noteIndex = 0;
+  }
+}
+
+musicBtn.addEventListener('click', () => {
+  musicEnabled = !musicEnabled;
+  musicBtn.textContent = musicEnabled ? '🎵' : '🔇';
+  musicBtn.classList.toggle('is-muted', !musicEnabled);
+  if (musicEnabled) {
+    startMusic();
+  } else {
+    stopMusic();
+  }
+});
 
 celebrateBtn.addEventListener('click', () => launchConfetti(75));
 detailConfettiBtn.addEventListener('click', () => launchConfetti(65));
