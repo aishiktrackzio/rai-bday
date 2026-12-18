@@ -23,9 +23,9 @@ const OPTION_KEYS = ['cake', 'treat', 'age', 'gift'];
 
 const OPTIONS = {
   cake: {
-    image: 'images/meme-cake.jpg',
-    alt: 'কেকের দিকে তাকিয়ে থাকা অবাক বিড়ালের মিম',
-    caption: '“এতটুকু কেক? আমার প্রিয় মানুষের জন্য তো আরও বড় কেক চাই!” 🎂',
+    image: 'images/rai-cake.jpg',
+    alt: 'জন্মদিনের কাপকেক হাতে রাইয়ের মজার কার্টুন',
+    caption: '“কেক দেখে এত খুশি? আমার প্রিয় মানুষ বলে কথা!” 🎂',
     kicker: '🎂 জন্মদিনের কেক',
     title: 'ক্যালোরি ছাড়াই মিষ্টি মুখ',
     body: `শুভ জন্মদিন আমার ভালোবাসা ${personName}! এই ভার্চুয়াল কেকটা তো শুধু শুরু। আসল চকলেট কেকটা কিন্তু আমরা একসাথে বসেই কাটব—আর সবচেয়ে বড় টুকরোটা তোমার!`,
@@ -43,9 +43,9 @@ const OPTIONS = {
     confetti: false,
   },
   age: {
-    image: 'images/meme-age.jpg',
-    alt: 'চশমা পরে ক্যালকুলেটর দেখে বিভ্রান্ত বিড়ালের মিম',
-    caption: '“বয়স বাড়লেও আমার চোখে তুমি সেই একদম কিউট!” 🤓',
+    image: 'images/rai-age.jpg',
+    alt: 'ক্যালকুলেটর দেখে অবাক রাইয়ের মজার কার্টুন',
+    caption: '“বয়স গুনতে গিয়ে ক্যালকুলেটরই কনফিউজড!” 🤓',
     kicker: '⏳ বয়সের রহস্য',
     title: 'ক্যালকুলেটরও প্রেমে পড়ে গেছে!',
     body: `${personName}-এর বয়স গুনতে গিয়ে ক্যালকুলেটরটাও আটকে গেছে! কারণ তোমার বয়স বাড়লেও, আমার কাছে তুমি এখনো সেই একই রকম মায়াবী আর মিষ্টি আছো।`,
@@ -64,11 +64,11 @@ const OPTIONS = {
   },
 };
 
-// Preload all meme images immediately so each page opens instantaneously
+// Preload all images immediately so each page opens instantaneously
 const preloadedImages = [];
-OPTION_KEYS.forEach((key) => {
+[...OPTION_KEYS.map((k) => OPTIONS[k].image), 'images/us-couple.jpg'].forEach((src) => {
   const img = new Image();
-  img.src = OPTIONS[key].image;
+  img.src = src;
   preloadedImages.push(img);
 });
 
