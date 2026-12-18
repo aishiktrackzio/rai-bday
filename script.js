@@ -82,6 +82,7 @@ const homeProgress = document.getElementById('home-progress');
 const detailProgress = document.getElementById('detail-progress');
 const surpriseUnlockBtn = document.getElementById('surprise-unlock-btn');
 const celebrateBtn = document.getElementById('celebrate-btn');
+const lockToast = document.getElementById('lock-toast');
 
 const backBtn = document.getElementById('back-btn');
 const nextBtn = document.getElementById('next-btn');
@@ -98,7 +99,21 @@ const detailBody = document.getElementById('detail-body');
 const detailNote = document.getElementById('detail-note');
 
 const visited = new Set();
+let unlockedCount = 1; // 1 = only first item ('cake') is unlocked initially
 let currentKey = null;
+let toastTimer = null;
+
+function showLockHint(key) {
+  lockToast.textContent =
+    key === 'gift'
+      ? 'আগে সবগুলো খোলো, তারপর আসল গিফট! 💌'
+      : 'একটু সবুর করো, আগেরটা আগে খোলো 😉';
+  lockToast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    lockToast.hidden = true;
+  }, 2200);
+}
 
 function showPage(targetPage) {
   allPages.forEach((page) => {
@@ -111,6 +126,23 @@ function showPage(targetPage) {
 function updateProgressUI() {
   homeProgress.textContent = `${toBengaliNumber(visited.size)} / ৪`;
   const allDone = visited.size === OPTION_KEYS.length;
+
+  OPTION_KEYS.forEach((key, idx) => {
+    const btn = document.querySelector(`.option-btn[data-option="${key}"]`);
+    if (!btn) return;
+    const badge = btn.querySelector('.opt-badge');
+    const isUnlocked = idx < unlockedCount;
+    btn.classList.toggle('is-locked', !isUnlocked);
+    if (badge) {
+      if (visited.has(key)) {
+        badge.textContent = '✓';
+      } else if (isUnlocked) {
+        badge.textContent = `০${toBengaliNumber(idx + 1)}`;
+      } else {
+        badge.textContent = '🔒';
+      }
+    }
+  });
 
   if (allDone) {
     surpriseUnlockBtn.hidden = false;
@@ -126,18 +158,21 @@ function renderDetail(key) {
   const data = OPTIONS[key];
   if (!data) return;
 
+  const idx = OPTION_KEYS.indexOf(key);
   currentKey = key;
   visited.add(key);
+  lockToast.hidden = true;
+
+  if (idx + 2 > unlockedCount) {
+    unlockedCount = Math.min(OPTION_KEYS.length, idx + 2);
+  }
 
   const btn = document.querySelector(`.option-btn[data-option="${key}"]`);
   if (btn) {
     btn.classList.add('visited');
-    const badge = btn.querySelector('.opt-badge');
-    if (badge) badge.textContent = '✓';
   }
 
-  const index = OPTION_KEYS.indexOf(key) + 1;
-  detailProgress.textContent = `${toBengaliNumber(index)} / ৪`;
+  detailProgress.textContent = `${toBengaliNumber(idx + 1)} / ৪`;
 
   detailImg.src = data.image;
   detailImg.alt = data.alt;
@@ -167,7 +202,16 @@ function openSurprise() {
 
 buttons.forEach((btn) => {
   btn.addEventListener('click', () => {
-    renderDetail(btn.dataset.option);
+    const key = btn.dataset.option;
+    const idx = OPTION_KEYS.indexOf(key);
+    if (idx >= unlockedCount) {
+      btn.classList.remove('shake');
+      void btn.offsetWidth;
+      btn.classList.add('shake');
+      showLockHint(key);
+      return;
+    }
+    renderDetail(key);
     showPage(pageDetail);
   });
 });
@@ -181,8 +225,9 @@ nextBtn.addEventListener('click', () => {
     openSurprise();
     return;
   }
-  const nextKey = OPTION_KEYS.find((k) => !visited.has(k)) || OPTION_KEYS[0];
-  renderDetail(nextKey);
+  const currentIdx = OPTION_KEYS.indexOf(currentKey);
+  const nextIdx = Math.min(OPTION_KEYS.length - 1, currentIdx + 1);
+  renderDetail(OPTION_KEYS[nextIdx]);
 });
 
 // Champagne & Rose Confetti
