@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>শুভ জন্মদিন, রাই ❤️</title>
 
-  <!-- Elegant Bengali Google Fonts -->
+  <!-- Playful & Expressive Bengali Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Atma:wght@500;600;700&family=Galada&family=Hind+Siliguri:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
 
@@ -25,71 +25,56 @@
     <!-- PAGE 1: HOME MENU -->
     <section class="page page-home is-active" id="page-home" aria-label="মূল মেনু">
       <header class="hero">
-        <p class="eyebrow">আমার ভালোবাসার বিশেষ দিন</p>
-        <h1 class="title">শুভ জন্মদিন,<br /><span id="recipient-name">রাই</span> ❤️</h1>
-        <div class="divider" aria-hidden="true">
-          <span></span>
-          <em>✦</em>
-          <span></span>
-        </div>
+        <p class="eyebrow">✦ আমার ভালোবাসার দিন ✦</p>
+        <h1 class="title">শুভ জন্মদিন, <span id="recipient-name">রাই</span>!</h1>
         <p class="subtitle">
-          আরেকটা বছর পেরোলো, তবুও আমার চোখে তুমি এখনো প্রথম দিনের মতোই সুন্দর।<br />
-          <span class="subtitle-note">(হ্যাঁ, বয়স একটু বাড়ল বটে—কিন্তু কিউটনেস আরও বেড়েছে!)</span>
+          আরেকটা বছর পেরোলো, তবুও আমার চোখে তুমি প্রথম দিনের মতোই সুন্দর।<br />
+          <span class="subtitle-note">(হ্যাঁ, বয়স একটু বাড়ল বটে—কিন্তু কিউটনেস ডাবল হয়েছে!)</span>
         </p>
       </header>
 
       <div class="options-section">
         <div class="section-header">
-          <span class="section-label">নিচের যেকোনো একটি খুলে দেখো 👇</span>
-          <span class="progress-pill" id="home-progress">০ / ৪ দেখা হয়েছে</span>
+          <span class="section-label">একটা একটা করে খুলে দেখো ✨</span>
+          <span class="progress-pill" id="home-progress">০ / ৪</span>
         </div>
 
         <div class="options-grid">
           <button class="option-btn" data-option="cake" type="button" style="--delay: 0.05s">
             <span class="opt-icon" aria-hidden="true">🎂</span>
-            <span class="opt-text">
-              <span class="opt-title">তোমার জন্মদিনের কেক দেখো</span>
-              <span class="opt-hint">ভার্চুয়াল কেক আর মিষ্টি খুনসুটি</span>
-            </span>
-            <span class="opt-arrow" aria-hidden="true">→</span>
+            <span class="opt-title">ভার্চুয়াল কেক</span>
+            <span class="opt-badge">০১</span>
           </button>
 
           <button class="option-btn" data-option="treat" type="button" style="--delay: 0.12s">
             <span class="opt-icon" aria-hidden="true">🍽️</span>
-            <span class="opt-text">
-              <span class="opt-title">আজকের ট্রিটের প্ল্যান</span>
-              <span class="opt-hint">স্পেশাল ডেট আর খাবারের আবদার</span>
-            </span>
-            <span class="opt-arrow" aria-hidden="true">→</span>
+            <span class="opt-title">ট্রিটের হিসাব</span>
+            <span class="opt-badge">০২</span>
           </button>
 
           <button class="option-btn" data-option="age" type="button" style="--delay: 0.19s">
             <span class="opt-icon" aria-hidden="true">⏳</span>
-            <span class="opt-text">
-              <span class="opt-title">তোমার বয়সের মিষ্টি রহস্য</span>
-              <span class="opt-hint">বয়স নিয়ে একটুখানি মজা</span>
-            </span>
-            <span class="opt-arrow" aria-hidden="true">→</span>
+            <span class="opt-title">বয়সের রহস্য</span>
+            <span class="opt-badge">০৩</span>
           </button>
 
           <button class="option-btn" data-option="gift" type="button" style="--delay: 0.26s">
             <span class="opt-icon" aria-hidden="true">💌</span>
-            <span class="opt-text">
-              <span class="opt-title">আমার মনের আসল গিফট</span>
-              <span class="opt-hint">তোমার জন্য ভালোবাসার চিঠি</span>
-            </span>
-            <span class="opt-arrow" aria-hidden="true">→</span>
+            <span class="opt-title">আসল গিফট</span>
+            <span class="opt-badge">০৪</span>
           </button>
         </div>
       </div>
 
-      <div class="bonus-banner" id="bonus-banner" hidden>
-        ✦ সবগুলো সারপ্রাইজ দেখা শেষ! সারাজীবন এভাবেই আমার পাশে থেকো, ভালো থেকো। ❤️
-      </div>
+      <!-- Unlocked Surprise Trigger -->
+      <button class="surprise-unlock-btn" id="surprise-unlock-btn" type="button" hidden>
+        <span class="surprise-sparkle">🎁</span>
+        <span>সবগুলো শেষ! তোমার স্পেশাল সারপ্রাইজ খোলো →</span>
+      </button>
 
       <footer class="footer">
         <button class="celebrate-btn" id="celebrate-btn" type="button">
-          আরেকটু উদযাপন হোক ✨
+          কনফেটি ওড়াও ✨
         </button>
         <p class="footer-note">তোমারই ভালোবাসার মানুষের পক্ষ থেকে ❤️</p>
       </footer>
@@ -123,9 +108,44 @@
           ✨ উদযাপন
         </button>
         <button class="primary-btn" id="next-btn" type="button">
-          পরের সারপ্রাইজ →
+          পরেরটা দেখো →
         </button>
       </div>
+    </section>
+
+    <!-- PAGE 3: FINAL COMPLETION SURPRISE -->
+    <section class="page page-surprise" id="page-surprise" aria-label="বিশেষ সারপ্রাইজ" aria-hidden="true">
+      <nav class="detail-nav">
+        <button class="back-btn" id="surprise-back-btn" type="button">
+          <span aria-hidden="true">←</span> শুরুতে যাও
+        </button>
+        <span class="progress-pill">সারপ্রাইজ ✨</span>
+      </nav>
+
+      <div class="surprise-stage">
+        <div class="surprise-crown" aria-hidden="true">👑</div>
+        <h2 class="surprise-heading">রাইয়ের স্পেশাল<br />ভালোবাসার কুপন!</h2>
+        <p class="surprise-sub">সবগুলো কার্ড খোলার জন্য এই ভিআইপি কুপনটা শুধু তোমার:</p>
+
+        <div class="coupon-card">
+          <div class="coupon-top">
+            <span class="coupon-tag">অফিশিয়াল ভিআইপি পাস</span>
+            <span class="coupon-id">#RAI-FOREVER</span>
+          </div>
+          <ul class="coupon-perks">
+            <li><span>🍛</span> যখন খুশি পছন্দের ট্রিট (বিল আমার!)</li>
+            <li><span>🫂</span> বিনা কারণে রাগ করলে এক্সট্রা আদর ও মান ভাঙানো</li>
+            <li><span>😜</span> সারাজীবন আমার পাগলামি... থুড়ি, ভালোবাসা পাওয়ার গ্যারান্টি</li>
+          </ul>
+          <div class="coupon-footer">
+            ভালোবাসি অনেকটা, শুভ জন্মদিন <span id="surprise-name">রাই</span> ❤️
+          </div>
+        </div>
+      </div>
+
+      <button class="celebrate-btn" id="surprise-confetti-btn" type="button">
+        ভালোবাসা ও কনফেটি ছড়িয়ে দাও 💖
+      </button>
     </section>
   </main>
 

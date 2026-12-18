@@ -12,9 +12,11 @@ const customName = params.get('name')?.trim();
 const personName = customName || 'রাই';
 
 const recipientEl = document.getElementById('recipient-name');
-if (recipientEl) {
-  recipientEl.textContent = personName;
-}
+if (recipientEl) recipientEl.textContent = personName;
+
+const surpriseNameEl = document.getElementById('surprise-name');
+if (surpriseNameEl) surpriseNameEl.textContent = personName;
+
 document.title = `শুভ জন্মদিন, ${personName} ❤️`;
 
 const OPTION_KEYS = ['cake', 'treat', 'age', 'gift'];
@@ -34,7 +36,7 @@ const OPTIONS = {
     image: 'images/meme-treat.jpg',
     alt: 'লম্বা রেস্টুরেন্ট বিল হাতে চশমা পরা বিড়ালের মিম',
     caption: '“বিল যতই হোক, তোমার হাসির সামনে সবই সস্তা!” 😎',
-    kicker: '🍽️ আজকের ট্রিটের প্ল্যান',
+    kicker: '🍽️ ট্রিটের হিসাব',
     title: 'আজকের দিনটা শুধুই তোমার',
     body: `শোনো ${personName}, আজ তোমার জন্মদিন—তাই আজকের সব আবদার মঞ্জুর! বিরিয়ানি, কফি নাকি আইসক্রিম—তুমি শুধু বলো কী খাবে, আজ বিলটা পুরোপুরি আমার!`,
     note: 'শর্ত প্রযোজ্য: বিনিময়ে একটা মিষ্টি হাসি দিতে হবে ❤️',
@@ -44,7 +46,7 @@ const OPTIONS = {
     image: 'images/meme-age.jpg',
     alt: 'চশমা পরে ক্যালকুলেটর দেখে বিভ্রান্ত বিড়ালের মিম',
     caption: '“বয়স বাড়লেও আমার চোখে তুমি সেই একদম কিউট!” 🤓',
-    kicker: '⏳ বয়সের মিষ্টি রহস্য',
+    kicker: '⏳ বয়সের রহস্য',
     title: 'ক্যালকুলেটরও প্রেমে পড়ে গেছে!',
     body: `${personName}-এর বয়স গুনতে গিয়ে ক্যালকুলেটরটাও আটকে গেছে! কারণ তোমার বয়স বাড়লেও, আমার কাছে তুমি এখনো সেই একই রকম মায়াবী আর মিষ্টি আছো।`,
     note: 'গোপন তথ্য: বয়স বাড়ার সাথে সাথে তোমার রাগও একটু কিউট হয়েছে 😜',
@@ -54,7 +56,7 @@ const OPTIONS = {
     image: 'images/meme-gift.jpg',
     alt: 'গিফট বক্স থেকে বেরিয়ে আসা খুশি বিড়ালের মিম',
     caption: '“সবচেয়ে বড় গিফট? আমি নিজেই তো আছি!” 😌❤️',
-    kicker: '💌 আমার মনের আসল গিফট',
+    kicker: '💌 আসল গিফট',
     title: 'সারাজীবনের ভালোবাসা',
     body: `আমার প্রিয় ${personName}, জন্মদিনে তোমাকে দেওয়ার মতো সবচেয়ে দামি জিনিস হলো আমার পুরো মনটা। তোমার প্রতিটি হাসি, প্রতিটি স্বপ্ন আর প্রতিটি দিন যেন আমার সাথেই কাটে—এটাই আমার চাওয়া।`,
     note: 'ওয়ারেন্টি: সারাজীবন পাশে থাকার অলিখিত চুক্তি ❤️',
@@ -64,26 +66,29 @@ const OPTIONS = {
 
 // Preload all meme images immediately so each page opens instantaneously
 const preloadedImages = [];
-function preloadImages() {
-  OPTION_KEYS.forEach((key) => {
-    const img = new Image();
-    img.src = OPTIONS[key].image;
-    preloadedImages.push(img);
-  });
-}
-preloadImages();
+OPTION_KEYS.forEach((key) => {
+  const img = new Image();
+  img.src = OPTIONS[key].image;
+  preloadedImages.push(img);
+});
 
 const pageHome = document.getElementById('page-home');
 const pageDetail = document.getElementById('page-detail');
+const pageSurprise = document.getElementById('page-surprise');
+const allPages = [pageHome, pageDetail, pageSurprise];
+
 const buttons = document.querySelectorAll('.option-btn');
 const homeProgress = document.getElementById('home-progress');
 const detailProgress = document.getElementById('detail-progress');
-const bonusBanner = document.getElementById('bonus-banner');
+const surpriseUnlockBtn = document.getElementById('surprise-unlock-btn');
 const celebrateBtn = document.getElementById('celebrate-btn');
 
 const backBtn = document.getElementById('back-btn');
 const nextBtn = document.getElementById('next-btn');
 const detailConfettiBtn = document.getElementById('detail-confetti-btn');
+const surpriseBackBtn = document.getElementById('surprise-back-btn');
+const surpriseConfettiBtn = document.getElementById('surprise-confetti-btn');
+
 const detailContent = document.getElementById('detail-content');
 const detailImg = document.getElementById('detail-img');
 const detailCaption = document.getElementById('detail-caption');
@@ -95,10 +100,25 @@ const detailNote = document.getElementById('detail-note');
 const visited = new Set();
 let currentKey = null;
 
+function showPage(targetPage) {
+  allPages.forEach((page) => {
+    const active = page === targetPage;
+    page.classList.toggle('is-active', active);
+    page.setAttribute('aria-hidden', active ? 'false' : 'true');
+  });
+}
+
 function updateProgressUI() {
-  homeProgress.textContent = `${toBengaliNumber(visited.size)} / ৪ দেখা হয়েছে`;
-  if (visited.size === OPTION_KEYS.length) {
-    bonusBanner.hidden = false;
+  homeProgress.textContent = `${toBengaliNumber(visited.size)} / ৪`;
+  const allDone = visited.size === OPTION_KEYS.length;
+
+  if (allDone) {
+    surpriseUnlockBtn.hidden = false;
+    nextBtn.textContent = '🎁 স্পেশাল সারপ্রাইজ দেখো ✨';
+    nextBtn.classList.add('is-surprise');
+  } else {
+    nextBtn.textContent = 'পরেরটা দেখো →';
+    nextBtn.classList.remove('is-surprise');
   }
 }
 
@@ -112,8 +132,8 @@ function renderDetail(key) {
   const btn = document.querySelector(`.option-btn[data-option="${key}"]`);
   if (btn) {
     btn.classList.add('visited');
-    const arrow = btn.querySelector('.opt-arrow');
-    if (arrow) arrow.textContent = '✓';
+    const badge = btn.querySelector('.opt-badge');
+    if (badge) badge.textContent = '✓';
   }
 
   const index = OPTION_KEYS.indexOf(key) + 1;
@@ -139,40 +159,33 @@ function renderDetail(key) {
   }
 }
 
-function openDetail(key) {
-  renderDetail(key);
-  pageHome.classList.remove('is-active');
-  pageHome.setAttribute('aria-hidden', 'true');
-  pageDetail.classList.add('is-active');
-  pageDetail.setAttribute('aria-hidden', 'false');
-}
-
-function goHome() {
-  pageDetail.classList.remove('is-active');
-  pageDetail.setAttribute('aria-hidden', 'true');
-  pageHome.classList.add('is-active');
-  pageHome.setAttribute('aria-hidden', 'false');
-
-  if (visited.size === OPTION_KEYS.length) {
-    launchConfetti(80);
-  }
+function openSurprise() {
+  pageSurprise.scrollTop = 0;
+  showPage(pageSurprise);
+  launchConfetti(110);
 }
 
 buttons.forEach((btn) => {
   btn.addEventListener('click', () => {
-    openDetail(btn.dataset.option);
+    renderDetail(btn.dataset.option);
+    showPage(pageDetail);
   });
 });
 
-backBtn.addEventListener('click', goHome);
+backBtn.addEventListener('click', () => showPage(pageHome));
+surpriseBackBtn.addEventListener('click', () => showPage(pageHome));
+surpriseUnlockBtn.addEventListener('click', openSurprise);
 
 nextBtn.addEventListener('click', () => {
-  const currentIdx = OPTION_KEYS.indexOf(currentKey);
-  const nextIdx = (currentIdx + 1) % OPTION_KEYS.length;
-  renderDetail(OPTION_KEYS[nextIdx]);
+  if (visited.size === OPTION_KEYS.length) {
+    openSurprise();
+    return;
+  }
+  const nextKey = OPTION_KEYS.find((k) => !visited.has(k)) || OPTION_KEYS[0];
+  renderDetail(nextKey);
 });
 
-// Subtle Champagne & Rose Confetti
+// Champagne & Rose Confetti
 const canvas = document.getElementById('confetti-canvas');
 const ctx = canvas.getContext('2d');
 let particles = [];
@@ -185,7 +198,7 @@ function resizeCanvas() {
 resizeCanvas();
 window.addEventListener('resize', resizeCanvas);
 
-const CONFETTI_COLORS = ['#c49a5c', '#e6ccb2', '#8f475e', '#d4a3af', '#f3e5d8', '#6b4c7a'];
+const CONFETTI_COLORS = ['#c49a5c', '#e6ccb2', '#9b3b5a', '#d4a3af', '#f3e5d8', '#6b4c7a'];
 
 function launchConfetti(count = 60) {
   for (let i = 0; i < count; i++) {
@@ -194,12 +207,12 @@ function launchConfetti(count = 60) {
       y: -10 - Math.random() * 40,
       w: 5 + Math.random() * 5,
       h: 7 + Math.random() * 6,
-      vx: (Math.random() - 0.5) * 3.2,
-      vy: 2 + Math.random() * 3.4,
+      vx: (Math.random() - 0.5) * 3.4,
+      vy: 2 + Math.random() * 3.6,
       rotation: Math.random() * Math.PI * 2,
       vr: (Math.random() - 0.5) * 0.14,
       color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
-      alpha: 0.9,
+      alpha: 0.92,
     });
   }
 
@@ -241,6 +254,7 @@ function animateConfetti() {
 
 celebrateBtn.addEventListener('click', () => launchConfetti(75));
 detailConfettiBtn.addEventListener('click', () => launchConfetti(65));
+surpriseConfettiBtn.addEventListener('click', () => launchConfetti(120));
 
 window.addEventListener('load', () => {
   launchConfetti(45);
